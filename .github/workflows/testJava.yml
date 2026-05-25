@@ -1,0 +1,27 @@
+# .github/workflows/testJava.yml
+# Runs all JUnit tests (LoginTest + MessageTest) automatically on every push.
+# A green tick means all tests passed. A red cross means at least one failed.
+
+name: Java CI
+
+on: [push]   # trigger: run every time code is pushed to any branch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: check out the repository code
+      - uses: actions/checkout@v3
+
+      # Step 2: set up Java 17 (Temurin distribution)
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      # Step 3: build the project and run ALL tests with Maven
+      # Maven automatically discovers LoginTest and MessageTest
+      - name: Build and run all tests with Maven
+        run: mvn test
