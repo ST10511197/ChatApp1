@@ -1,0 +1,7 @@
+target/
+nbproject/private/
+build/
+*.class
+*.jar
+!*-SNAPSHOT.jar
+.DS_Store
